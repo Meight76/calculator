@@ -16,6 +16,7 @@ function divide(a, b) {
 
 let operation = "";
 let operator = "";
+let isResultDisplayed = true;
 
 function getOperator(operation) {
     console.log(`typeof operation: ${typeof operation}`);
@@ -40,6 +41,9 @@ function getOperator(operation) {
 function operate(operation) {
     const operator = getOperator(operation);
     const numbers = operation.split(operator);
+    if (numbers[0] === "" || numbers[1] === "" || operator === null) {
+        return "ERROR";
+    }
     let result = 0;
     let number1 = Number(numbers[0]);
     let number2 = Number(numbers[1]);
@@ -76,11 +80,21 @@ for (let i = 0; i <= 9; i++) {
     divNumbers.appendChild(numberButton);
 }
 divNumbers.addEventListener("click", (event) => {
+    if (isResultDisplayed === true) {
+        isResultDisplayed = false;
+        operation = "";
+        display.textContent = operation;
+    }
     operation += event.target.value;
     display.textContent = operation;
 })
 
 divOperators.addEventListener("click", (event) => {
+    if (isResultDisplayed === true) {
+        isResultDisplayed = false;
+        operation = ""
+        display.textContent = operation;
+    }
     const operatorAssignment = event.target.value;
     console.log(`operation: ${operation}`);
     const currentOperator = getOperator(operation);
@@ -88,12 +102,15 @@ divOperators.addEventListener("click", (event) => {
     if (currentOperator === null) {
         console.log("operatorAssigned");
         operation += operatorAssignment;
+    } else {
+        operation = operate(operation) + operatorAssignment;
     }
     display.textContent = operation;
 })
 
 buttonEqual.addEventListener("click", () => {
+    isResultDisplayed = true;
     const result = operate(operation);
-    display.textContent = result;
     operation = String(result);
+    display.textContent = operation;
 })
