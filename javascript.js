@@ -58,6 +58,9 @@ function operate(operation) {
             result = multiply(number1, number2);
             break;
         case "/":
+            if (number1 === 0 || number2 === 0) {
+                return "Cannot divide by zero";
+            }
             result = divide(number1, number2);
             break;
         default:
@@ -70,7 +73,7 @@ const divOperators = document.querySelector("#operators");
 const divNumbers = document.querySelector("#numbers");
 const buttonEqual = document.querySelector("#equal");
 const display = document.querySelector("#display");
-const clearButton = document.querySelector("#clear");
+const buttonClear = document.querySelector("#clear");
 
 for (let i = 0; i <= 9; i++) {
     const numberButton = document.createElement("button");
@@ -112,5 +115,10 @@ buttonEqual.addEventListener("click", () => {
     isResultDisplayed = true;
     const result = operate(operation);
     operation = String(result);
+    display.textContent = operation;
+})
+
+buttonClear.addEventListener("click", () => {
+    operation = "";
     display.textContent = operation;
 })
