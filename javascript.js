@@ -64,8 +64,10 @@ function operate(operation) {
             result = divide(number1, number2);
             break;
         default:
-            result = "ERROR"
-            break;
+            return  "ERROR";
+    }
+    if (!(Number.isInteger(result))) {
+        result = Number(result.toFixed(5));
     }
     return result;
 }
