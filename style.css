@@ -5,6 +5,9 @@ body {
     justify-content: center;
     align-items: center;
 }
+button {
+    cursor: pointer;
+}
 #calculator {
     gap: 20px;
     padding: 20px;
@@ -27,7 +30,7 @@ body {
 }
 #operators button {
     flex: 1;
-    border-radius: 8px;
+    border-radius: 10px;
     height: 40px;
     border: 1px solid indigo;
     background-color: white;
@@ -35,35 +38,66 @@ body {
     font-size: large;
     font-weight: 500;
 }
+#operators button:active {
+    background-color: indigo;
+}
 #numbers {
     flex-flow: row wrap;
 }
 #numbers button {
     flex: 1 0 auto;
     background-color: white;
-    width: 100px;
-    border-radius: 7px;
+    font-size: larger;
+    width: 200px;
+    height: 50px;
+    border-radius: 10px;
     border: 1px solid cyan;
     color: cyan;
+}
+#numbers button:active {
+    background-color: cyan;
 }
 #display {
     height: 30px;
     padding: 2px 0px 2px 10px;
     border-radius: 8px;
     border: 1px solid black;
+    color: #ff5f15;
+    font-size: larger;
 }
 #topScreen {
     display:flex;
     flex-direction: column;
+    gap: 5px;
+}
+#topScreenButtons {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 10px;
+    height: 30px;
 }
 #clear {
+    width: 100px;
     border-radius: 8px;
     border: 1px solid crimson;
     color: crimson;
     background-color: white;
 }
+#clear:active {
+    background-color: crimson;
+}
 #midScreen {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 10px;
+}
+#equal {
+    flex: 1;
+    background-color: white;
+    border-radius: 8px;
+    border: 1px solid crimson;
+    color: crimson;
+}
+#equal:active {
+    background-color: crimson;
 }
