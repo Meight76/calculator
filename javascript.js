@@ -18,6 +18,7 @@ let operation = "";
 let operator = "";
 
 function getOperator(operation) {
+    console.log(`typeof operation: ${typeof operation}`);
     for (const character of operation) {
         switch(character) {
             case "+":
@@ -40,8 +41,8 @@ function operate(operation) {
     const operator = getOperator(operation);
     const numbers = operation.split(operator);
     let result = 0;
-    let number1 = numbers[0];
-    let number2 = numbers[1];
+    let number1 = Number(numbers[0]);
+    let number2 = Number(numbers[1]);
     switch (operator) {
         case "+":
             result = add(number1, number2);
@@ -59,11 +60,13 @@ function operate(operation) {
             result = "ERROR"
             break;
     }
+    return result;
 }
 const divOperators = document.querySelector("#operators");
 const divNumbers = document.querySelector("#numbers");
 const buttonEqual = document.querySelector("#equal");
 const display = document.querySelector("#display");
+const clearButton = document.querySelector("#clear");
 
 for (let i = 0; i <= 9; i++) {
     const numberButton = document.createElement("button");
@@ -79,9 +82,18 @@ divNumbers.addEventListener("click", (event) => {
 
 divOperators.addEventListener("click", (event) => {
     const operatorAssignment = event.target.value;
+    console.log(`operation: ${operation}`);
     const currentOperator = getOperator(operation);
+    console.log(currentOperator);
     if (currentOperator === null) {
+        console.log("operatorAssigned");
         operation += operatorAssignment;
     }
     display.textContent = operation;
+})
+
+buttonEqual.addEventListener("click", () => {
+    const result = operate(operation);
+    display.textContent = result;
+    operation = String(result);
 })
