@@ -1,11 +1,69 @@
 body {
     display: flex;
     min-height: 100vh;
+    height: 100vh;
     justify-content: center;
     align-items: center;
 }
 #calculator {
-  box-shadow:
-  0px 4px 6px 0px rgba(0,0,0,0.1);
-
+    gap: 20px;
+    padding: 20px;
+    flex: 1;
+    max-width: 70%;
+    box-shadow:
+    0px 4px 6px 0px rgba(0,0,0,0.1);
+    display: flex;
+    height: 70%;
+    flex-direction: column;
+    justify-content: space-around;
+}
+#operators, #numbers {
+    display:flex;
+    gap: 5px;
+}
+#operators {
+    flex-flow: row wrap;
+    flex: 1 0 auto;
+}
+#operators button {
+    flex: 1;
+    border-radius: 8px;
+    height: 40px;
+    border: 1px solid indigo;
+    background-color: white;
+    color: indigo;
+    font-size: large;
+    font-weight: 500;
+}
+#numbers {
+    flex-flow: row wrap;
+}
+#numbers button {
+    flex: 1 0 auto;
+    background-color: white;
+    width: 100px;
+    border-radius: 7px;
+    border: 1px solid cyan;
+    color: cyan;
+}
+#display {
+    height: 30px;
+    padding: 2px 0px 2px 10px;
+    border-radius: 8px;
+    border: 1px solid black;
+}
+#topScreen {
+    display:flex;
+    flex-direction: column;
+}
+#clear {
+    border-radius: 8px;
+    border: 1px solid crimson;
+    color: crimson;
+    background-color: white;
+}
+#midScreen {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
 }

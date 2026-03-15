@@ -95,9 +95,6 @@ divNumbers.addEventListener("click", (event) => {
 })
 
 divOperators.addEventListener("click", (event) => {
-    if (event.target.id === "equal") {
-        return;
-    }
     if (isResultDisplayed === true) {
         isResultDisplayed = false;
         operation = ""
