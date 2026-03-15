@@ -32,6 +32,7 @@ function getOperator(operation) {
                 continue;
         }
     }
+    return null;
 
 }
 
@@ -59,9 +60,10 @@ function operate(operation) {
             break;
     }
 }
-const divOperator = document.querySelector("#operators");
+const divOperators = document.querySelector("#operators");
 const divNumbers = document.querySelector("#numbers");
 const buttonEqual = document.querySelector("#equal");
+const display = document.querySelector("#display");
 
 for (let i = 0; i <= 9; i++) {
     const numberButton = document.createElement("button");
@@ -71,5 +73,15 @@ for (let i = 0; i <= 9; i++) {
     divNumbers.appendChild(numberButton);
 }
 divNumbers.addEventListener("click", (event) => {
+    operation += event.target.value;
+    display.textContent = operation;
+})
 
+divOperators.addEventListener("click", (event) => {
+    const operatorAssignment = event.target.value;
+    const currentOperator = getOperator(operation);
+    if (currentOperator === null) {
+        operation += operatorAssignment;
+    }
+    display.textContent = operation;
 })
